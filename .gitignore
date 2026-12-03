@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.foundry/results/
+.foundry/agent-metadata.json
+foundry_refund_observability.executed.ipynb
+foundry_multi_agent_observability.executed.ipynb
+foundry_agent_framework_workflow.executed.ipynb
+foundry_hosted_container_observability.executed.ipynb
+hosted_refund/azure.yaml
+hosted_refund/.azure/
+hosted_refund/generated/

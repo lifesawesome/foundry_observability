@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#9291bb"/>
+    </marker>
+    <marker id="red-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#ff646b"/>
+    </marker>
+  </defs>
+  <g font-family="sans-serif" fill="#f0efff">
+  <rect width="960" height="540" fill="#0d102b"/>
+  <text x="54" y="39" font-size="11" letter-spacing="1.5" fill="#37d9f5" font-weight="bold">01 / TRACE  +  MULTI-AGENT</text>
+  <text x="54" y="81" font-size="29" font-weight="bold">One request. Multiple agents. One evidence trail.</text>
+  <text x="54" y="109" font-size="16" fill="#c1c4e0">Observe each agent, what passes between them, and the final business outcome.</text>
+
+  <rect fill="#1b204a" stroke="#655eb3" rx="9" x="203" y="141" width="215" height="37"/>
+  <text font-size="15" font-weight="bold" text-anchor="middle" x="310" y="165">Refund orchestrator</text>
+  <path fill="none" stroke="#9291bb" stroke-width="1.5" marker-end="url(#arrow)" d="M270 178 V191 H161 V207"/>
+  <path fill="none" stroke="#9291bb" stroke-width="1.5" marker-end="url(#arrow)" d="M350 178 V191 H455 V207"/>
+  <rect fill="#1b204a" stroke="#655eb3" rx="9" x="63" y="208" width="197" height="41"/>
+  <text font-size="15" font-weight="bold" text-anchor="middle" x="161" y="234">Invoice agent</text>
+  <rect fill="#1b204a" stroke="#655eb3" rx="9" x="357" y="208" width="197" height="41"/>
+  <text font-size="15" font-weight="bold" text-anchor="middle" x="455" y="234">Policy agent</text>
+  <text font-size="12" fill="#c1c4e0" text-anchor="middle" x="161" y="270">Eligible refund: $500</text>
+  <text font-size="12" fill="#c1c4e0" text-anchor="middle" x="455" y="270">Approval above $1,000</text>
+  <path fill="none" stroke="#9291bb" stroke-width="1.5" marker-end="url(#arrow)" d="M161 279 V306 H203"/>
+  <path fill="none" stroke="#9291bb" stroke-width="1.5" marker-end="url(#arrow)" d="M455 279 V306 H418"/>
+  <rect fill="#1b204a" stroke="#655eb3" rx="9" x="203" y="286" width="215" height="40"/>
+  <text font-size="15" font-weight="bold" text-anchor="middle" x="310" y="311">Combine specialist results</text>
+  <path d="M310 326 V355" fill="none" stroke="#ff646b" stroke-width="2" marker-end="url(#red-arrow)"/>
+  <rect x="53" y="332" width="236" height="22" rx="4" fill="#35213c"/>
+  <text x="62" y="347" font-size="12" font-weight="bold" style="fill:#ff7279">$500 -&gt; $5,000: injected handoff fault</text>
+  <rect fill="#1b204a" stroke="#655eb3" rx="9" x="203" y="360" width="215" height="39"/>
+  <text font-size="15" font-weight="bold" text-anchor="middle" x="310" y="385">Payment agent</text>
+  <path fill="none" stroke="#9291bb" stroke-width="1.5" marker-end="url(#arrow)" d="M310 399 V426"/>
+  <rect x="176" y="431" width="270" height="40" rx="9" fill="#182f39" stroke="#42d4b0"/>
+  <text font-size="13" font-weight="bold" text-anchor="middle" x="311" y="456" fill="#76e3c9">Refund tool: exact amount + approval</text>
+  <text font-size="12" fill="#c1c4e0" text-anchor="middle" x="310" y="491">One root trace. Separate agent conversations.</text>
+
+  <rect x="591" y="142" width="314" height="178" fill="#191e46" stroke="#343c74"/>
+  <text x="607" y="165" font-size="11" fill="#ff7279" font-weight="bold">BROKEN HANDOFF / SYNTHETIC TEST</text>
+  <text x="607" y="195" font-size="14" fill="#c1c4e0">Invoice output</text><text x="810" y="195" font-size="17" font-weight="bold">$500</text>
+  <text x="607" y="224" font-size="14" fill="#c1c4e0">Outgoing handoff</text><text x="810" y="224" font-size="17" font-weight="bold" style="fill:#ff7279">$5,000</text>
+  <text x="607" y="253" font-size="14" fill="#c1c4e0">Payment tool call</text><text x="810" y="253" font-size="17" font-weight="bold">$5,000</text>
+  <text x="607" y="283" font-size="16" font-weight="bold" style="fill:#76e3c9">Guard rejects. Zero ledger writes.</text>
+  <text x="607" y="305" font-size="12" fill="#c1c4e0">Locate the change, not just the final bad argument.</text>
+  <rect x="591" y="332" width="314" height="49" fill="#182f39" stroke="#42d4b0"/>
+  <text x="607" y="352" font-size="10" font-weight="bold" style="fill:#76e3c9">REMOVE THE FAULT. REPLAY THE SAME REQUEST.</text>
+  <text x="607" y="370" font-size="14">Handoff $500. Exactly one $500 mock refund.</text>
+
+  <text x="596" y="405" font-size="12" font-weight="bold" fill="#37d9f5">TRACE</text>
+  <text x="596" y="422" font-size="11" fill="#c1c4e0">Follow every handoff.</text>
+  <text x="767" y="405" font-size="12" font-weight="bold" fill="#37d9f5">EVALUATE</text>
+  <text x="767" y="422" font-size="11" fill="#c1c4e0">Agent + handoff + outcome.</text>
+  <text x="596" y="449" font-size="12" font-weight="bold" fill="#37d9f5">MONITOR</text>
+  <text x="596" y="466" font-size="11" fill="#c1c4e0">Per-agent latency and tokens.</text>
+  <text x="767" y="449" font-size="12" font-weight="bold" fill="#37d9f5">GOVERN</text>
+  <text x="767" y="466" font-size="11" fill="#c1c4e0">Enforce before the write.</text>
+  <text x="54" y="521" font-size="10" letter-spacing="1" fill="#8f99c2">MICROSOFT FOUNDRY  /  OBSERVABILITY  /  SYNTHETIC REFUND WORKSHOP</text>
+  <text x="875" y="521" font-size="10" fill="#8f99c2">07a</text>
+  </g>
+</svg>

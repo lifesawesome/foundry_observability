@@ -1,0 +1,9 @@
+# This root build context is intentionally allowlisted for the hosted companion.
+*
+!hosted_refund/
+hosted_refund/*
+!hosted_refund/requirements.txt
+!hosted_refund/Dockerfile
+!hosted_refund/generated/
+hosted_refund/generated/*
+!hosted_refund/generated/main.py

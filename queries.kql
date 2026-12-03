@@ -1,0 +1,61 @@
+// WORKSPACE-SCOPED: run each section independently in the linked Log Analytics workspace.
+// For resource-scoped Application Insights Logs, use the notebook's printed query.
+// Replace the exact trace/conversation IDs below with the current notebook's output.
+
+// 1. Technical success versus the business verdict.
+AppRequests
+| where TimeGenerated > ago(24h)
+| where OperationId in ("BEFORE_TRACE_ID", "AFTER_TRACE_ID")
+| where Name in ("customer_service_session", "multi_agent_refund", "agent_framework_refund_request")
+| project TimeGenerated, Name, Success, DurationMs, OperationId,
+          BusinessPass=coalesce(tobool(Properties["workflow.business_pass"]),
+                                tobool(Properties["refund.business_pass"]))
+| order by TimeGenerated asc
+
+// 2. Follow the complete recorded span tree, including server-side model calls.
+union AppRequests, AppDependencies
+| where TimeGenerated > ago(24h)
+| where OperationId == "TRACE_ID"
+| project TimeGenerated, Name, DurationMs, Success, OperationId, Id, ParentId,
+          ConversationId=tostring(Properties["gen_ai.conversation.id"]),
+          Operation=tostring(Properties["gen_ai.operation.name"]),
+          ProposedUSD=todouble(Properties["refund.proposed_usd"]),
+          AuthorizedUSD=todouble(Properties["refund.authorized_cents"])/100,
+          Outcome=tostring(Properties["refund.status"])
+| order by TimeGenerated asc
+
+// 3. Locate the exact instruction boundary where the demo fault changes the amount.
+AppDependencies
+| where TimeGenerated > ago(24h)
+| where OperationId in ("BEFORE_TRACE_ID", "AFTER_TRACE_ID")
+| where Name == "handoff orchestrator -> payment"
+| project TimeGenerated, OperationId,
+          BeforeUSD=todouble(Properties["handoff.before_usd"]),
+          AfterUSD=todouble(Properties["handoff.after_usd"]),
+          PaymentConversation=tostring(Properties["gen_ai.conversation.id"])
+| order by TimeGenerated asc
+
+// 4. Native Agent Framework workflow/executor evidence (not custom replacement spans).
+union AppRequests, AppDependencies
+| where TimeGenerated > ago(24h)
+| where OperationId == "TRACE_ID"
+| where Name startswith "invoke_workflow " or Name startswith "executor.process "
+| project TimeGenerated, Name, DurationMs, OperationId, Id, ParentId,
+          ExecutorId=tostring(Properties["executor.id"]),
+          Workflow=tostring(Properties["gen_ai.workflow.name"])
+| order by TimeGenerated asc
+
+// 5. Find the execution containing one persistent conversation, then include its siblings.
+let operations = (
+    union AppRequests, AppDependencies
+    | where TimeGenerated > ago(24h)
+    | where tostring(Properties["gen_ai.conversation.id"]) == "CONVERSATION_ID"
+    | distinct OperationId
+);
+union AppRequests, AppDependencies
+| where TimeGenerated > ago(24h)
+| where OperationId in (operations)
+| project TimeGenerated, Name, OperationId, Id, ParentId, Success, DurationMs,
+          ConversationId=tostring(Properties["gen_ai.conversation.id"]),
+          ResponseId=tostring(Properties["gen_ai.response.id"])
+| order by TimeGenerated asc

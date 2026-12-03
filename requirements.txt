@@ -1,0 +1,14 @@
+azure-ai-projects==2.5.0
+azure-identity==1.25.3
+azure-monitor-opentelemetry==1.8.4
+azure-core-tracing-opentelemetry==1.0.0b12
+openai==3.3.0
+opentelemetry-sdk==1.39.0
+python-dotenv==1.2.3
+ipykernel==6.29.5
+nbformat==5.10.4
+nbclient==0.10.4
+pydantic==2.14.4
+agent-framework-core==1.26.0
+agent-framework-openai==1.18.2
+agent-framework-foundry==1.16.2

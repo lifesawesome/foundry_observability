@@ -1,0 +1,40 @@
+# Template only. Do not deploy until the existing registry connection and pull
+# permissions have been arranged by an authorized owner.
+# Use azd ai agent init against the existing project/connection to initialize the
+# local azd environment first; preserve the generated service key/name alignment.
+name: refund-observability-hosted
+services:
+  ai-project:
+    host: azure.ai.project
+    endpoint: ${AI_FOUNDRY_PROJECT_ENDPOINT}
+    # No deployments or monitoring block: do not provision or relink resources.
+  refund-observability-demo-hosted-REPLACE:
+    host: azure.ai.agent
+    name: refund-observability-demo-hosted-REPLACE
+    project: .
+    language: docker
+    kind: hosted
+    uses:
+      - ai-project
+    description: Synthetic refund workflow with cross-container trace verification.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    docker:
+      path: ./Dockerfile
+      context: ..
+      remoteBuild: true
+    startupCommand: python main.py
+    env:
+      PYTHONNOUSERSITE: "1"
+      DEMO_AGENT_REFERENCES: ${DEMO_AGENT_REFERENCES}
+      OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+      AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED: "false"
+      ENABLE_SENSITIVE_DATA: "false"
+      ENABLE_MESSAGE_EVENTS: "false"
+    # The platform injects FOUNDRY_PROJECT_ENDPOINT, identity and App Insights.
+    # Never paste their credential/connection values into this file.
+    container:
+      resources:
+        cpu: "0.5"
+        memory: 1Gi
