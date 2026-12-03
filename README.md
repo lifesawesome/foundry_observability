@@ -25,6 +25,12 @@ modules, separate test suites or JSON evidence folders. Results stay in `before`
 and `after`; the hosted lesson keeps its future results in `hosted_results`.
 JSON serialization used for tool messages is not file saving.
 
+The notebooks focus on traces, not testing capabilities: no `assert` statements,
+pass/fail tables, standalone guard-replay cases or cloud-evaluator demonstrations.
+Business-outcome checks remain only as trace annotations. Runtime input validation,
+refund authorization, duplicate protection and explicit execution/export errors
+remain in place.
+
 ### Plain-language terms
 
 - **Handoff:** the instruction one agent passes to the next.
@@ -67,7 +73,7 @@ No default subscription is changed.
 
 The first three lessons reuse the configured project, deployment and linked
 Application Insights. They create **only uniquely named
-`refund-observability-demo-*` agents and their conversations**. Model, evaluation
+`refund-observability-demo-*` agents and their conversations**. Model
 and telemetry usage can incur charges; appropriate project and monitoring
 permissions are required. No infrastructure, other agents, role assignments,
 monitoring connections or model deployments are changed.
@@ -97,10 +103,9 @@ inspect a live agent in the portal. Do not present old output as a new invocatio
 | Both multi-agent lessons | Invoice/orchestrator output $500; outgoing instruction becomes $5,000; guard blocks it, zero writes. | Instruction preserves $500; exactly one refund entry. | Four agents, eight conversations. |
 | Hosted preparation | Prerequisite status and visible source only. | Generates the required container Python entry point. | No remote agent/image/session is created automatically. |
 
-The single-agent cloud Tool Call Accuracy evaluator is an **optional final step**,
-off by default. It adds one two-record cloud evaluation only when enabled.
-The multi-agent scorecards are deterministic checks published as custom spans,
-not native Foundry continuous evaluations.
+Business-outcome annotations are deterministic application checks published as
+custom spans, not native Foundry continuous evaluations or test-suite results.
+No cloud evaluation job is created.
 
 ## 3. Understand what Foundry shows
 
