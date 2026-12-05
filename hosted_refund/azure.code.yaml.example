@@ -1,0 +1,35 @@
+name: refund-observability-hosted
+services:
+  ai-project:
+    host: azure.ai.project
+    endpoint: ${AZURE_AI_PROJECT_ENDPOINT}
+  refund-observability-demo-hosted-REPLACE:
+    host: azure.ai.agent
+    name: refund-observability-demo-hosted-REPLACE
+    project: .
+    language: python
+    kind: hosted
+    uses:
+      - ai-project
+    description: Synthetic refund workflow with cross-container trace verification.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: generated/main.py
+      dependencyResolution: remote_build
+    startupCommand: python generated/main.py
+    env:
+      PYTHONNOUSERSITE: "1"
+      DEMO_AGENT_REFERENCES: ${DEMO_AGENT_REFERENCES}
+      AZURE_EXPERIMENTAL_ENABLE_GENAI_TRACING: "true"
+      AZURE_SDK_TRACING_IMPLEMENTATION: opentelemetry
+      OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT: "false"
+      AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED: "false"
+      ENABLE_SENSITIVE_DATA: "false"
+      ENABLE_MESSAGE_EVENTS: "false"
+    container:
+      resources:
+        cpu: "0.5"
+        memory: 1Gi
