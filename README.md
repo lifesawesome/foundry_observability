@@ -26,8 +26,9 @@ and `after`; the hosted lesson keeps its future results in `hosted_results`.
 JSON serialization used for tool messages is not file saving.
 
 The notebooks focus on traces, not testing capabilities: no `assert` statements,
-pass/fail tables, standalone guard-replay cases or cloud-evaluator demonstrations.
-Business-outcome checks remain only as trace annotations. Runtime input validation,
+pass/fail tables or standalone guard-replay cases. The single-agent notebook also
+offers an opt-in cloud-evaluator demonstration. Business-outcome checks remain
+trace annotations, independent of the cloud judge. Runtime input validation,
 refund authorization, duplicate protection and explicit execution/export errors
 remain in place.
 
@@ -105,7 +106,22 @@ inspect a live agent in the portal. Do not present old output as a new invocatio
 
 Business-outcome annotations are deterministic application checks published as
 custom spans, not native Foundry continuous evaluations or test-suite results.
-No cloud evaluation job is created.
+No cloud evaluation job is created unless the optional single-agent cell is enabled.
+
+### Optional: demonstrate a cloud evaluation
+
+In the single-agent notebook, after the before/after runs and trace cell, set
+`RUN_CLOUD_EVALUATION = True` in **Optional: Foundry's built-in Tool Call Accuracy
+evaluator**. This creates a billed evaluation definition and run in the existing
+Foundry project, using the configured model deployment as judge. It uploads only
+the two synthetic results, without executing another refund or writing JSON files.
+
+The cell waits for completion, retrieves both BEFORE/AFTER scores and prints the
+Foundry report link. Judge scores can vary and do not replace exact ledger checks.
+The flag defaults to `False`; each enabled execution creates a new evaluation.
+Leave cleanup disabled while presenting. The single-agent cleanup cell can delete
+only the evaluation IDs successfully created by that notebook, along with its
+new agent and conversations.
 
 ## 3. Understand what Foundry shows
 
