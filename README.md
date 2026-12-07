@@ -17,6 +17,8 @@ validation, and compare the corrected outcome.
 | Start here | [Single agent](foundry_refund_observability.ipynb) | Request -> model -> local tool -> final answer -> exact business check. |
 | Recommended next | [Agent Framework workflow](foundry_agent_framework_workflow.ipynb) | Native fan-out/fan-in, stored Foundry agents, workflow/executor/model/tool spans. |
 | Optional comparison | [Manual multi-agent orchestration](foundry_multi_agent_observability.ipynb) | Python threads, context propagation and the instruction passed between agents. |
+<img width="701" height="430" alt="image" src="https://github.com/user-attachments/assets/bfe227cb-91fa-41ae-990c-e996bf2dc71f" />
+
 | Advanced, gated | [Hosted container preparation](foundry_hosted_container_observability.ipynb) | A hosting boundary, generated container source and the evidence required after deployment. **Not remotely deployed or verified.** |
 
 Each notebook starts with a **six-step code-to-trace guide**. All methods are
